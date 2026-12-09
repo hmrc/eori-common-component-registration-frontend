@@ -209,7 +209,8 @@ case class FormData(
   utrMatch: Option[UtrMatchModel] = None,
   ninoMatch: Option[NinoMatchModel] = None,
   organisationType: Option[CdsOrganisationType] = None,
-  ninoOrUtrChoice: Option[String] = None
+  ninoOrUtrChoice: Option[String] = None,
+  rowHowCanWeIdentifyYouChoice: Option[String] = None
 )
 
 object FormData {

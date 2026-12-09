@@ -30,7 +30,7 @@ import uk.gov.hmrc.eoricommoncomponent.frontend.domain.messaging.ResponseCommon
 import uk.gov.hmrc.eoricommoncomponent.frontend.domain.messaging.ResponseCommon.*
 import uk.gov.hmrc.eoricommoncomponent.frontend.domain.registration.UserLocation
 import uk.gov.hmrc.eoricommoncomponent.frontend.domain.registration.UserLocation.Uk
-import uk.gov.hmrc.eoricommoncomponent.frontend.domain.subscription.{RecipientDetails, SubscriptionDetails}
+import uk.gov.hmrc.eoricommoncomponent.frontend.domain.subscription.{FormData, RecipientDetails, SubscriptionDetails}
 import uk.gov.hmrc.eoricommoncomponent.frontend.models.Service
 import uk.gov.hmrc.eoricommoncomponent.frontend.services.cache.{DataUnavailableException, RequestSessionData, SessionCache}
 import uk.gov.hmrc.eoricommoncomponent.frontend.services.organisation.OrgTypeLookup
@@ -82,13 +82,18 @@ class RegisterWithoutIdWithSubscriptionService @Inject() (
           sd.ukVatDetails.exists(_.isGiant)
         ) createSubscription(loggedInUser, rd, userLocation, service)
         else if (
-          rd.safeId.id.isEmpty && sd.vatRegisteredUk.contains(false) && sd.formData.utrMatch.exists(
-            _.haveUtr.exists(_ == false)
-          )
+          rd.safeId.id.isEmpty && sd.vatRegisteredUk.contains(false) && hasNoUtrChoice(sd.formData)
         ) createSubscription(loggedInUser, rd, userLocation, service)
         else createSubscription(service, userLocation, loggedInUser, sd, rd)(request, hc)
     } yield result
   }
+
+  private def hasNoUtrChoice(formData: FormData): Boolean =
+    formData.rowHowCanWeIdentifyYouChoice match {
+      case Some(RowHowCanWeIdentifyYouChoice.Utr) => false
+      case Some(RowHowCanWeIdentifyYouChoice.Nino) | Some(RowHowCanWeIdentifyYouChoice.Neither) => true
+      case None => false
+    }
 
   private def createSubscription(
     service: Service,

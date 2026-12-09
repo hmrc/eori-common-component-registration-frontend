@@ -146,7 +146,7 @@ class RowIndividualNameDateOfBirthControllerSpec
             status(result) shouldBe SEE_OTHER
             result.futureValue.header.headers(
               LOCATION
-            ) shouldBe s"/customs-registration-services/atar/register/matching/utr/$organisationType"
+            ) shouldBe "/customs-registration-services/atar/register/matching/row/information-confirm-your-identity"
           }
           verify(mockSubscriptionDetailsService).cacheNameDobDetails(any())(any())
         } else {

@@ -141,6 +141,16 @@ class SubscriptionDetailsService @Inject() (
   def cacheNinoOrUtrChoice(ninoOrUtrChoice: NinoOrUtrChoice)(implicit request: Request[_]): Future[Unit] =
     saveSubscriptionDetails(sd => sd.copy(formData = sd.formData.copy(ninoOrUtrChoice = ninoOrUtrChoice.ninoOrUtrRadio)))
 
+  def cachedRowHowCanWeIdentifyYouChoice(implicit request: Request[_]): Future[Option[String]] =
+    sessionCache.subscriptionDetails.map(_.formData.rowHowCanWeIdentifyYouChoice)
+
+  def cacheRowHowCanWeIdentifyYouChoice(choice: RowHowCanWeIdentifyYouChoice)(implicit
+    request: Request[_]
+  ): Future[Unit] =
+    saveSubscriptionDetails(sd =>
+      sd.copy(formData = sd.formData.copy(rowHowCanWeIdentifyYouChoice = choice.rowHowCanWeIdentifyYouRadio))
+    )
+
   def cacheUtrMatch(utrMatch: Option[UtrMatchModel])(implicit request: Request[_]): Future[Unit] =
     saveSubscriptionDetails(sd => sd.copy(formData = sd.formData.copy(utrMatch = utrMatch)))
 

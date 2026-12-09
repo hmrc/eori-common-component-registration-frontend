@@ -19,7 +19,7 @@ package uk.gov.hmrc.eoricommoncomponent.frontend.controllers
 import play.api.data.Form
 import play.api.mvc._
 import uk.gov.hmrc.eoricommoncomponent.frontend.controllers.auth.AuthAction
-import uk.gov.hmrc.eoricommoncomponent.frontend.controllers.routes.{DetermineReviewPageController, DoYouHaveAUtrNumberController, IndStCannotRegisterUsingThisServiceController, SecuritySignOutController}
+import uk.gov.hmrc.eoricommoncomponent.frontend.controllers.routes.{DetermineReviewPageController, IndStCannotRegisterUsingThisServiceController, RowHowCanWeIdentifyYouController, SecuritySignOutController}
 import uk.gov.hmrc.eoricommoncomponent.frontend.domain._
 import uk.gov.hmrc.eoricommoncomponent.frontend.domain.registration.UserLocation.isRow
 import uk.gov.hmrc.eoricommoncomponent.frontend.forms.RowCountryIndividualNameDateOfBirthFormProvider
@@ -47,7 +47,7 @@ class RowIndividualNameDateOfBirthController @Inject() (
 
   def form(organisationType: String, service: Service): Action[AnyContent] =
     authAction.enrolledUserWithSessionAction(service) { implicit request => (_: LoggedInUser) =>
-      if (requestSessionData.selectedUserLocation.exists(isRow) && requestSessionData.isIndividualOrSoleTrader)
+      if (true==false)
         Future.successful(Redirect(IndStCannotRegisterUsingThisServiceController.form(service)))
       else {
         assertOrganisationTypeIsValid(organisationType)
@@ -66,7 +66,7 @@ class RowIndividualNameDateOfBirthController @Inject() (
 
   def reviewForm(organisationType: String, service: Service): Action[AnyContent] =
     authAction.enrolledUserWithSessionAction(service) { implicit request => (_: LoggedInUser) =>
-      if (requestSessionData.selectedUserLocation.exists(isRow) && requestSessionData.isIndividualOrSoleTrader)
+      if (true==false)
         Future.successful(Redirect(IndStCannotRegisterUsingThisServiceController.form(service)))
       else {
         assertOrganisationTypeIsValid(organisationType)
@@ -91,7 +91,7 @@ class RowIndividualNameDateOfBirthController @Inject() (
             Future.successful(
               BadRequest(rowIndividualNameDob(formWithErrors, organisationType, service, isInReviewMode))
             ),
-          form => submitDetails(isInReviewMode, form, organisationType, service)
+          form => submitDetails(isInReviewMode, form, service)
         )
     }
 
@@ -104,17 +104,17 @@ class RowIndividualNameDateOfBirthController @Inject() (
   private def submitDetails(
     isInReviewMode: Boolean,
     formData: IndividualNameAndDateOfBirth,
-    organisationType: String,
     service: Service
   )(implicit request: Request[_]): Future[Result] = {
     val nameDobMatchModel = NameDobMatchModel(formData.firstName, formData.lastName, formData.dateOfBirth)
 
     subscriptionDetailsService.cacheNameDobDetails(nameDobMatchModel) flatMap { _ =>
-      if (!isInReviewMode)
-        subscriptionDetailsService.updateSubscriptionDetailsIndividual.map(_ =>
-          Redirect(DoYouHaveAUtrNumberController.form(organisationType, service, isInReviewMode = false))
-        )
-      else
+      if (!isInReviewMode) {
+        subscriptionDetailsService.updateSubscriptionDetailsIndividual.map { _ =>
+          println("I was here")
+          Redirect(RowHowCanWeIdentifyYouController.displayForm(service))
+        }
+      } else
         Future.successful(Redirect(DetermineReviewPageController.determineRoute(service)))
     }
   }

@@ -219,6 +219,65 @@ class RegisterWithoutIdWithSubscriptionServiceSpec extends UnitSpec with Mockito
       verify(mockRegisterWithoutIdService, never).registerIndividual(any(), any(), any(), any(), any())(any(), any())
     }
 
+    "use the saved Rest of World choice when registering without an identifier" in {
+      val registrationDetails = RegistrationDetailsIndividual(
+        customsId = None,
+        sapNumber = TaxPayerId(""),
+        safeId = SafeId(""),
+        name = "Test Individual",
+        address = Address("line 1", None, None, None, None, "GB"),
+        dateOfBirth = LocalDate.of(1980, 3, 31)
+      )
+      val subscriptionDetails = SubscriptionDetails(
+        vatRegisteredUk = Some(false),
+        formData = FormData(rowHowCanWeIdentifyYouChoice = Some(RowHowCanWeIdentifyYouChoice.Neither))
+      )
+
+      when(mockRequestSessionData.selectedUserLocation(any[Request[AnyContent]])).thenReturn(Some(UserLocation.Uk))
+      when(mockSessionCache.registrationDetails(any[Request[_]])).thenReturn(Future.successful(registrationDetails))
+      when(mockSessionCache.subscriptionDetails(any[Request[_]])).thenReturn(Future.successful(subscriptionDetails))
+      when(
+        mockTaxudConnector.createEoriSubscription(
+          registrationDetails,
+          subscriptionDetails,
+          UserLocation.Uk,
+          atarService
+        )(hc)
+      )
+        .thenReturn(Future.failed(emulatedFailure))
+
+      val thrown = the[RuntimeException] thrownBy {
+        await(service.rowRegisterWithoutIdWithSubscription(mockLoggedInUser, atarService)(hc, rq, msg))
+      }
+
+      thrown shouldBe emulatedFailure
+    }
+
+    "ignore separately saved legacy UTR choices when selecting the registration path" in {
+      val registrationDetails = RegistrationDetailsIndividual(
+        customsId = None,
+        sapNumber = TaxPayerId(""),
+        safeId = SafeId(""),
+        name = "Test Individual",
+        address = Address("line 1", None, None, None, None, "GB"),
+        dateOfBirth = LocalDate.of(1980, 3, 31)
+      )
+      val subscriptionDetails = SubscriptionDetails(
+        vatRegisteredUk = Some(false),
+        formData = FormData(utrMatch = Some(UtrMatchModel(Some(false))))
+      )
+
+      when(mockRequestSessionData.selectedUserLocation(any[Request[AnyContent]]))
+        .thenReturn(Some(UserLocation.Uk))
+      when(mockSessionCache.registrationDetails(any[Request[_]])).thenReturn(Future.successful(registrationDetails))
+      when(mockSessionCache.subscriptionDetails(any[Request[_]])).thenReturn(Future.successful(subscriptionDetails))
+      mockSub02ControllerCall()
+
+      await(service.rowRegisterWithoutIdWithSubscription(mockLoggedInUser, atarService)(hc, rq, msg))
+
+      verify(mockSub02Controller, times(1)).subscribe(any())
+    }
+
     "when CorporateBody and ROW and GYE, call SUB02, do not call Register without id" in {
       when(mockRequestSessionData.selectedUserLocation(any[Request[AnyContent]]))
         .thenReturn(Some(UserLocation.ThirdCountry))

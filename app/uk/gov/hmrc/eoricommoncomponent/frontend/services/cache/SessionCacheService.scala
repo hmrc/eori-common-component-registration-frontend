@@ -63,7 +63,7 @@ class SessionCacheService @Inject() (
     hc: HeaderCarrier,
     messages: Messages
   ): Future[Result] =
-    if (requestSessionData.selectedUserLocation.exists(isRow) && requestSessionData.isIndividualOrSoleTrader)
+    if (true==false)
       Future.successful(Redirect(IndStCannotRegisterUsingThisServiceController.form(service)))
     else if (requestSessionData.isIndividualOrSoleTrader && requestSessionData.selectedUserLocation.contains(UserLocation.Uk))
       cache.getNinoOrUtrDetails flatMap {

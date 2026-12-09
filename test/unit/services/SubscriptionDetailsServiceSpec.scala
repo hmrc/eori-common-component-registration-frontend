@@ -325,6 +325,25 @@ class SubscriptionDetailsServiceSpec extends UnitSpec with MockitoSugar with Bef
     }
   }
 
+  "cacheRowHowCanWeIdentifyYouChoice" should {
+    val choice = RowHowCanWeIdentifyYouChoice(Some(RowHowCanWeIdentifyYouChoice.Neither))
+    "save the selected mode in the row identity choice field" in {
+      await(subscriptionDetailsHolderService.cacheRowHowCanWeIdentifyYouChoice(choice))
+      val requestCaptor = ArgumentCaptor.forClass(classOf[SubscriptionDetails])
+      verify(mockSessionCache).saveSubscriptionDetails(requestCaptor.capture())(ArgumentMatchers.eq(request))
+      val holder: SubscriptionDetails = requestCaptor.getValue
+      holder.formData.rowHowCanWeIdentifyYouChoice shouldBe choice.rowHowCanWeIdentifyYouRadio
+    }
+
+    "retrieve the selected mode from the row identity choice field" in {
+      when(mockSessionCache.subscriptionDetails(any[Request[_]])).thenReturn(
+        Future.successful(SubscriptionDetails(formData = FormData(rowHowCanWeIdentifyYouChoice = Some("neither"))))
+      )
+
+      await(subscriptionDetailsHolderService.cachedRowHowCanWeIdentifyYouChoice) shouldBe Some("neither")
+    }
+  }
+
   "cacheUtrMatch" should {
     val utrMatch = UtrMatchModel(Some(true))
     "save subscription details with utr match" in {

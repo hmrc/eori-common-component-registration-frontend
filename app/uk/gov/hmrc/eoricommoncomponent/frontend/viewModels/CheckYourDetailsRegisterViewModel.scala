@@ -315,12 +315,12 @@ class CheckYourDetailsRegisterConstructor @Inject() (
             summaryListRow(
               key = messages("cds.utr.label"),
               value = Some(Html(messages("cds.not-entered.label"))),
-              call = cdsOrgType.map(orgType => DoYouHaveAUtrNumberController.form(orgType.id, service, isInReviewMode = false))
+              call = cdsOrgType.map(_ => RowHowCanWeIdentifyYouController.displayForm(service))
             ),
             summaryListRow(
               key = messages("cds.nino.label"),
               value = Some(Html(messages("cds.not-entered.label"))),
-              call = cdsOrgType.map(_ => DoYouHaveNinoController.displayForm(service))
+              call = cdsOrgType.map(_ => RowHowCanWeIdentifyYouController.displayForm(service))
             )
           )
         else Seq.empty[SummaryListRow]

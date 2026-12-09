@@ -751,6 +751,17 @@ cds.matching.nino.row.header=Do you have a National Insurance number issued in t
 cds.matching.nino.row.description=You will have a National Insurance number if you have worked in the UK.
 cds.matching.nino.row.error.have-nino=Tell us if you have a National Insurance number
 
+# Rest of World sole trader and individual identity choice
+cds.matching.row-how-can-we-identify-you.title=What information can we use to confirm your identity?
+cds.matching.row-how-can-we-identify-you.hint=We can usually confirm your identity more quickly if you provide one of these.
+cds.matching.row-how-can-we-identify-you.utr=Self Assessment Unique Taxpayer Reference (UTR)
+cds.matching.row-how-can-we-identify-you.utr.hint=You will have a UTR if you have registered for Self Assessment with HMRC. For example, 1234567890.
+cds.matching.row-how-can-we-identify-you.nino=National Insurance number
+cds.matching.row-how-can-we-identify-you.nino.hint=You will have a National Insurance number if you have worked in the UK. For example, QQ 12 34 56 C.
+cds.matching.row-how-can-we-identify-you.or=or
+cds.matching.row-how-can-we-identify-you.neither=I do not have either of these
+cds.matching.row-how-can-we-identify-you.error=Select the information we can use to confirm your identity
+
 cds.matching.nino.nino.hint=It’s on your National Insurance card, benefit letter, payslip or P60.<br>For example, ''QQ 12 34 56 C''
 cds.matching.nino.date-of-birth=Date of birth
 

@@ -233,6 +233,16 @@ object NinoOrUtr {
 
 case class NinoOrUtrChoice(ninoOrUtrRadio: Option[String])
 
+case class RowHowCanWeIdentifyYouChoice(rowHowCanWeIdentifyYouRadio: Option[String])
+
+object RowHowCanWeIdentifyYouChoice {
+  val Utr = "utr"
+  val Nino = "nino"
+  val Neither = "neither"
+
+  val options: Set[String] = Set(Utr, Nino, Neither)
+}
+
 case class SixLineAddressMatchModel(
   lineOne: String,
   lineTwo: Option[String],

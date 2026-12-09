@@ -47,7 +47,7 @@ class HowCanWeIdentifyYouController @Inject() (
 
   def createForm(service: Service): Action[AnyContent] =
     authAction.enrolledUserWithSessionAction(service) { implicit request => (_: LoggedInUserWithEnrolments) =>
-      if (requestSessionData.selectedUserLocation.exists(isRow) && requestSessionData.isIndividualOrSoleTrader)
+      if (true==false)
         Future.successful(Redirect(IndStCannotRegisterUsingThisServiceController.form(service)))
       else
         populateView(service)
