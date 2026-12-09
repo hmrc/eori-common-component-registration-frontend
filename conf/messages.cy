@@ -1517,7 +1517,6 @@ confirm-contact-address-details.no = Na, hoffwn nodi’r cyfeiriad â llaw
 ecc.contact-address-details.error.yes-no-answer = Dewiswch ‘Iawn’ os yw’r cyfeiriad cyswllt yn gywir
 ecc.subscription.contact-address.heading = A ydych am i ni ddefnyddio’r cyfeiriad hwn i anfon gwybodaeth atoch ynglŷn â’ch cais am rif EORI?
 ecc.subscription.contact-address.title = A ydych am i ni ddefnyddio’r cyfeiriad hwn i anfon gwybodaeth atoch ynglŷn â’ch cais am rif EORI?
-ecc.address-details.heading.hint = Byddwn yn defnyddio’r cyfeiriad hwn i gysylltu â chi ynglŷn â’ch cais am rif EORI.
 ecc.manual-address-details.heading.hint = Byddwn yn defnyddio'r cyfeiriad hwn i ddilysu.
 ecc.manual-address-details.heading =  Nodwch eich cyfeiriad � llaw
 ecc.manual-address-details.addressLine1.label = Cyfeiriad – llinell 1

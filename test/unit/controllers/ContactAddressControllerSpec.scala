@@ -132,11 +132,11 @@ class ContactAddressControllerSpec
 
     assertNotLoggedInAndCdsEnrolmentChecksForGetAnEori(mockAuthConnector, controller.createForm(atarService))
 
-    "display title as 'Do you want us to use this address to send you information about your EORI number application?'" in {
+    "display title as 'Confirm your postal address'" in {
       showCreateForm() { result =>
         val page = CdsPage(contentAsString(result))
         page.title() should startWith(
-          "Do you want us to use this address to send you information about your EORI number application?"
+          "Confirm your postal address"
         )
       }
     }

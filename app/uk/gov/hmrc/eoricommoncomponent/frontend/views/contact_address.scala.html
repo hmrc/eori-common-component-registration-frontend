@@ -35,6 +35,8 @@
     govukRadios : GovukRadios,
     govukHint: GovukHint,
     h1: helpers.h1,
+    h2: helpers.h2,
+    paragraph: helpers.paragraph,
     formWithCSRF: FormWithCSRF
 )
 
@@ -70,7 +72,7 @@
 }
 
 @hintHtml = {
-    <div class="govuk-inset-text" id="contact-address">@{Html(fourLineBusinessAddress.mkString("<br>"))}</div>
+    <div class="govuk-body" id="contact-address">@{Html(fourLineBusinessAddress.mkString("<br>"))}</div>
 }
 
 @displayInputRadioGroup(field: String, options: Seq[(String, String)]) = {
@@ -95,7 +97,12 @@
     @formWithCSRF(uk.gov.hmrc.eoricommoncomponent.frontend.controllers.routes.ContactAddressController.submit(isInReviewMode, service), Symbol("id") -> "contactAddressDetailsYesNoAnswerForm") {
 
         @h1(messages("ecc.subscription.contact-address.heading"))
+        @paragraph(messages("ecc.subscription.contact-address.p1"))
+        @paragraph(messages("ecc.subscription.contact-address.p2"))
+
         @hintHtml
+
+        @h2(messages("ecc.subscription.contact-address.h2"))
         @displayInputRadioGroup(YesNo.yesAndNoAnswer,
             Seq("true" -> messages("confirm-contact-address-details.yes"),
                 "false" -> messages("confirm-contact-address-details.no")

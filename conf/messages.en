@@ -1273,8 +1273,8 @@ cds.subscription.name-id-details.page-error.utr=Enter your Corporation Tax UTR n
 cds.subscription.name-id-details.utr.label=Corporation Tax Utr number
 #enter address
 cds.enter-address-details.organisation.title-and-heading=Enter your organisation address
-cds.enter-address-details.title=EORI number application contact address
-cds.enter-address-details.heading=EORI number application contact address
+cds.enter-address-details.title=What is your postal address?
+cds.enter-address-details.heading=What is your postal address?
 cds.enter-address-details.partnership.title-and-heading=Enter your partnership address
 
 cds.subscription.address-details.street.label=Address line 1
@@ -1761,13 +1761,15 @@ confirm-business-details.individual.yes-wrong-address=No, I want to change my ad
 yes-no-wrong-address.error=Select yes if this is your address
 
 confirm-contact-address-details.yes=Yes
-confirm-contact-address-details.no=No, I want to enter the address manually
+confirm-contact-address-details.no=No, I want to enter another address
 
 ecc.contact-address-details.error.yes-no-answer=Select yes if the contact address is right
 
-ecc.subscription.contact-address.heading=Do you want us to use this address to send you information about your EORI number application?
-ecc.subscription.contact-address.title=Do you want us to use this address to send you information about your EORI number application?
-ecc.address-details.heading.hint=We will use this address to contact you about your EORI number application.
+ecc.subscription.contact-address.heading=Confirm your postal address
+ecc.subscription.contact-address.title=Confirm your postal address
+ecc.subscription.contact-address.p1=We may need to send you some information in the post.
+ecc.subscription.contact-address.p2=If your business has more than one address, your postal address should be where you manage movements of goods.
+ecc.subscription.contact-address.h2=Can we use this address to send you information in the post?
 
 ecc.manual-address-details.heading.hint=We will use this address to validate.
 ecc.manual-address-details.heading = Enter your address manually
