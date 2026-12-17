@@ -41,7 +41,7 @@ class DownloadTextController @Inject() (
 
   def download(service: Service): Action[AnyContent] = authAction.ggAuthorisedUserWithEnrolmentsAction { implicit request => (_: LoggedInUserWithEnrolments) =>
     for {
-      Some(eori)    <- cdsFrontendDataCache.sub02Outcome.map(_.eori)
+      case Some(eori) <- cdsFrontendDataCache.sub02Outcome.map(_.eori)
       name          <- cdsFrontendDataCache.sub02Outcome.map(_.fullName.replaceAll("\\s+", " "))
       processedDate <- cdsFrontendDataCache.sub02Outcome
                          .map(_.processedDate)

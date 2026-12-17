@@ -7,6 +7,6 @@ resolvers += Resolver.url("HMRC-open-artefacts-ivy", url("https://open.artefacts
 addSbtPlugin("uk.gov.hmrc"       % "sbt-auto-build"        % "4.0.0")
 addSbtPlugin("uk.gov.hmrc"       % "sbt-distributables"    % "2.6.0")
 addSbtPlugin("org.playframework" % "sbt-plugin"            % "3.0.12")
-addSbtPlugin("org.scoverage"     % "sbt-scoverage"         % "2.3.0")
+addSbtPlugin("org.scoverage"     % "sbt-scoverage"         % "2.4.4")
 addSbtPlugin("org.scalameta"     % "sbt-scalafmt"          % "2.6.2")
 addDependencyTreePlugin
