@@ -112,6 +112,8 @@ lazy val scoverageSettings = {
 
 libraryDependencies ++= AppDependencies()
 
+dependencyOverrides ++= AppDependencies.overrides
+
 TwirlKeys.templateImports ++= Seq(
   "uk.gov.hmrc.govukfrontend.views.html.components._",
   "uk.gov.hmrc.hmrcfrontend.views.html.components._",
