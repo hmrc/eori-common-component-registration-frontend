@@ -45,7 +45,6 @@ lazy val microservice = (project in file("."))
     scoverageSettings,
     twirlSettings,
     TwirlKeys.templateImports += "uk.gov.hmrc.eoricommoncomponent.frontend.models._",
-    excludeDependencies += ExclusionRule("org.lz4", "lz4-java"),
 
     // Override sbt-auto-build's default JVM target (Java 11) to match our Java 21 runtime.
     uk.gov.hmrc.DefaultBuildSettings.targetJvm := "jvm-21",
