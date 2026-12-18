@@ -28,7 +28,7 @@ object AppDependencies {
     "org.playframework"      %% "play-test"                          % PlayVersion.current % "test,it",
     "org.scalatestplus.play" %% "scalatestplus-play"                 % "7.0.2"             % "test,it",
     "org.scalacheck"         %% "scalacheck"                         % "1.20.0"            % "test,it",
-    "org.scalatestplus"      %% "scalacheck-1-15"                    % "3.2.11.0"          % "test,it",
+    "org.scalatestplus"      %% "scalacheck-1-20"                    % "3.2.20.0"          % "test,it",
     "org.jsoup"               % "jsoup"                              % "1.24.1"            % "test,it",
     "us.codecraft"            % "xsoup"                              % "0.3.7"             % "test,it",
     "org.mockito"             % "mockito-core"                       % "5.23.0"            % "test,it",
