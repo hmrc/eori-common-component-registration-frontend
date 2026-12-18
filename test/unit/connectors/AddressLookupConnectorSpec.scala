@@ -73,8 +73,8 @@ class AddressLookupConnectorSpec extends UnitSpec with MockitoSugar with BeforeA
 
         val mockRequestBuilder = mock[RequestBuilder]
         when(httpClient.post(any())(any())).thenReturn(mockRequestBuilder)
-        when(mockRequestBuilder.withBody(any())(any, any, any)).thenReturn(mockRequestBuilder)
-        when(mockRequestBuilder.execute[HttpResponse](any, any)).thenReturn(Future.successful(addressLookupResponse))
+        when(mockRequestBuilder.withBody(any())(using any, any, any)).thenReturn(mockRequestBuilder)
+        when(mockRequestBuilder.execute[HttpResponse](using any, any)).thenReturn(Future.successful(addressLookupResponse))
 
         val postcode = "AA11 1AA"
 
@@ -103,8 +103,8 @@ class AddressLookupConnectorSpec extends UnitSpec with MockitoSugar with BeforeA
 
         val mockRequestBuilder = mock[RequestBuilder]
         when(httpClient.post(any())(any())).thenReturn(mockRequestBuilder)
-        when(mockRequestBuilder.withBody(any())(any, any, any)).thenReturn(mockRequestBuilder)
-        when(mockRequestBuilder.execute[HttpResponse](any, any)).thenReturn(Future.successful(addressLookupResponse))
+        when(mockRequestBuilder.withBody(any())(using any, any, any)).thenReturn(mockRequestBuilder)
+        when(mockRequestBuilder.execute[HttpResponse](using any, any)).thenReturn(Future.successful(addressLookupResponse))
 
         val postcode = "AA11 1AA"
 
@@ -123,8 +123,8 @@ class AddressLookupConnectorSpec extends UnitSpec with MockitoSugar with BeforeA
 
         val mockRequestBuilder = mock[RequestBuilder]
         when(httpClient.post(any())(any())).thenReturn(mockRequestBuilder)
-        when(mockRequestBuilder.withBody(any())(any, any, any)).thenReturn(mockRequestBuilder)
-        when(mockRequestBuilder.execute[HttpResponse](any, any)).thenReturn(Future.successful(HttpResponse(200, "[]")))
+        when(mockRequestBuilder.withBody(any())(using any, any, any)).thenReturn(mockRequestBuilder)
+        when(mockRequestBuilder.execute[HttpResponse](using any, any)).thenReturn(Future.successful(HttpResponse(200, "[]")))
 
         val postcode = "AA11 1AA"
 
@@ -142,8 +142,8 @@ class AddressLookupConnectorSpec extends UnitSpec with MockitoSugar with BeforeA
 
         val mockRequestBuilder = mock[RequestBuilder]
         when(httpClient.post(any())(any())).thenReturn(mockRequestBuilder)
-        when(mockRequestBuilder.withBody(any())(any, any, any)).thenReturn(mockRequestBuilder)
-        when(mockRequestBuilder.execute[HttpResponse](any, any))
+        when(mockRequestBuilder.withBody(any())(using any, any, any)).thenReturn(mockRequestBuilder)
+        when(mockRequestBuilder.execute[HttpResponse](using any, any))
           .thenReturn(Future.successful(HttpResponse(500, "Internal Server Error")))
 
         val postcode = "AA11 1AA"

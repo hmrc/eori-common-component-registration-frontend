@@ -1,7 +1,7 @@
 import com.typesafe.sbt.packager.MappingsHelper.*
 import play.sbt.routes.RoutesKeys
 import play.sbt.routes.RoutesKeys.*
-import uk.gov.hmrc.DefaultBuildSettings.{addTestReportOption, defaultSettings}
+import uk.gov.hmrc.DefaultBuildSettings.{addTestReportOption, defaultSettings, scalaSettings, targetJvm}
 
 import scala.language.postfixOps
 
@@ -11,7 +11,7 @@ Universal / mappings ++= directory(baseDirectory.value / "public")
 name := "eori-common-component-registration-frontend"
 
 ThisBuild / majorVersion := 0
-ThisBuild / scalaVersion := "3.3.7"
+ThisBuild / scalaVersion := "3.9.0"
 
 PlayKeys.devSettings := Seq("play.server.http.port" -> "6751")
 
@@ -45,7 +45,9 @@ lazy val microservice = (project in file("."))
     scoverageSettings,
     twirlSettings,
     TwirlKeys.templateImports += "uk.gov.hmrc.eoricommoncomponent.frontend.models._",
-    excludeDependencies += ExclusionRule("org.lz4", "lz4-java")
+
+    // Override sbt-auto-build's default JVM target (Java 11) to match our Java 21 runtime.
+    uk.gov.hmrc.DefaultBuildSettings.targetJvm := "jvm-21",
   )
 
 def filterTestsOnPackageName(rootPackage: String): String => Boolean = {
@@ -111,6 +113,8 @@ lazy val scoverageSettings = {
 }
 
 libraryDependencies ++= AppDependencies()
+
+dependencyOverrides ++= AppDependencies.overrides
 
 TwirlKeys.templateImports ++= Seq(
   "uk.gov.hmrc.govukfrontend.views.html.components._",
